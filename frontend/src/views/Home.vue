@@ -58,7 +58,7 @@
           
           <h2 class="section-title">准备就绪</h2>
           <p class="section-desc">
-            预测引擎待命中，可上传多份非结构化数据以初始化模拟序列
+            预测引擎待命中，可上传多份非结构化数据以Initialization模拟序列
           </p>
           
           <!-- 数据指标卡片 -->
@@ -82,21 +82,21 @@
               <div class="workflow-item">
                 <span class="step-num">01</span>
                 <div class="step-info">
-                  <div class="step-title">图谱构建</div>
+                  <div class="step-title">Graph Construction</div>
                   <div class="step-desc">现实种子提取 & 个体与群体记忆注入 & GraphRAG构建</div>
                 </div>
               </div>
               <div class="workflow-item">
                 <span class="step-num">02</span>
                 <div class="step-info">
-                  <div class="step-title">环境搭建</div>
+                  <div class="step-title">Environment Setup</div>
                   <div class="step-desc">实体关系抽取 & 人设生成 & 环境配置Agent注入仿真参数</div>
                 </div>
               </div>
               <div class="workflow-item">
                 <span class="step-num">03</span>
                 <div class="step-info">
-                  <div class="step-title">开始模拟</div>
+                  <div class="step-title">Start Simulation</div>
                   <div class="step-desc">双平台并行模拟 & 自动解析预测需求 & 动态更新时序记忆</div>
                 </div>
               </div>
@@ -110,7 +110,7 @@
               <div class="workflow-item">
                 <span class="step-num">05</span>
                 <div class="step-info">
-                  <div class="step-title">深度互动</div>
+                  <div class="step-title">Deep Interaction</div>
                   <div class="step-desc">与模拟世界中的任意一位进行对话 & 与ReportAgent进行对话</div>
                 </div>
               </div>
@@ -149,7 +149,7 @@
                 <div v-if="files.length === 0" class="upload-placeholder">
                   <div class="upload-icon">↑</div>
                   <div class="upload-title">拖拽文件上传</div>
-                  <div class="upload-hint">或点击浏览文件系统</div>
+                  <div class="upload-hint">or click to browse filesystem</div>
                 </div>
                 
                 <div v-else class="file-list">
@@ -192,7 +192,7 @@
                 :disabled="!canSubmit || loading"
               >
                 <span v-if="!loading">启动引擎</span>
-                <span v-else>初始化中...</span>
+                <span v-else>Initializing...</span>
                 <span class="btn-arrow">→</span>
               </button>
             </div>
@@ -288,7 +288,7 @@ const scrollToBottom = () => {
   })
 }
 
-// 开始模拟 - 立即跳转，API调用在Process页面进行
+// Start Simulation - 立即跳转，API调用在Process页面进行
 const startSimulation = () => {
   if (!canSubmit.value || loading.value) return
   

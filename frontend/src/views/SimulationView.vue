@@ -23,7 +23,7 @@
       <div class="header-right">
         <div class="workflow-step">
           <span class="step-num">Step 2/5</span>
-          <span class="step-name">环境搭建</span>
+          <span class="step-name">Environment Setup</span>
         </div>
         <div class="step-divider"></div>
         <span class="status-indicator" :class="statusClass">
@@ -46,7 +46,7 @@
         />
       </div>
 
-      <!-- Right Panel: Step2 环境搭建 -->
+      <!-- Right Panel: Step2 Environment Setup -->
       <div class="panel-wrapper right" :style="rightPanelStyle">
         <Step2EnvSetup
           :simulationId="currentSimulationId"
@@ -146,7 +146,7 @@ const handleGoBack = () => {
 }
 
 const handleNextStep = (params = {}) => {
-  addLog('进入 Step 3: 开始模拟')
+  addLog('进入 Step 3: Start Simulation')
   
   // 记录模拟轮数配置
   if (params.maxRounds) {
@@ -173,7 +173,7 @@ const handleNextStep = (params = {}) => {
 // --- Data Logic ---
 
 /**
- * 检查并关闭正在运行的模拟
+ * 检查并Close正在运行的模拟
  * 当用户从 Step 3 返回到 Step 2 时，默认用户要退出模拟
  */
 const checkAndStopRunningSimulation = async () => {
@@ -184,9 +184,9 @@ const checkAndStopRunningSimulation = async () => {
     const envStatusRes = await getEnvStatus({ simulation_id: currentSimulationId.value })
     
     if (envStatusRes.success && envStatusRes.data?.env_alive) {
-      addLog('检测到模拟环境正在运行，正在关闭...')
+      addLog('检测到模拟环境正在运行，正在Close...')
       
-      // 尝试优雅关闭模拟环境
+      // 尝试优雅Close模拟环境
       try {
         const closeRes = await closeSimulationEnv({ 
           simulation_id: currentSimulationId.value,
@@ -194,15 +194,15 @@ const checkAndStopRunningSimulation = async () => {
         })
         
         if (closeRes.success) {
-          addLog('✓ 模拟环境已关闭')
+          addLog('✓ 模拟环境已Close')
         } else {
-          addLog(`关闭模拟环境失败: ${closeRes.error || '未知错误'}`)
-          // 如果优雅关闭失败，尝试强制停止
+          addLog(`Close模拟环境失败: ${closeRes.error || 'Unknown error'}`)
+          // 如果优雅Close失败，尝试强制停止
           await forceStopSimulation()
         }
       } catch (closeErr) {
-        addLog(`关闭模拟环境异常: ${closeErr.message}`)
-        // 如果优雅关闭异常，尝试强制停止
+        addLog(`Close模拟环境异常: ${closeErr.message}`)
+        // 如果优雅Close异常，尝试强制停止
         await forceStopSimulation()
       }
     } else {
@@ -228,7 +228,7 @@ const forceStopSimulation = async () => {
     if (stopRes.success) {
       addLog('✓ 模拟已强制停止')
     } else {
-      addLog(`强制停止模拟失败: ${stopRes.error || '未知错误'}`)
+      addLog(`强制停止模拟失败: ${stopRes.error || 'Unknown error'}`)
     }
   } catch (err) {
     addLog(`强制停止模拟异常: ${err.message}`)
@@ -258,10 +258,10 @@ const loadSimulationData = async () => {
         }
       }
     } else {
-      addLog(`加载模拟数据失败: ${simRes.error || '未知错误'}`)
+      addLog(`加载模拟数据失败: ${simRes.error || 'Unknown error'}`)
     }
   } catch (err) {
-    addLog(`加载异常: ${err.message}`)
+    addLog(`Load exception: ${err.message}`)
   }
 }
 
@@ -274,7 +274,7 @@ const loadGraph = async (graphId) => {
       addLog('图谱数据加载成功')
     }
   } catch (err) {
-    addLog(`图谱加载失败: ${err.message}`)
+    addLog(`图谱Load failed: ${err.message}`)
   } finally {
     graphLoading.value = false
   }
@@ -287,9 +287,9 @@ const refreshGraph = () => {
 }
 
 onMounted(async () => {
-  addLog('SimulationView 初始化')
+  addLog('SimulationView Initialization')
   
-  // 检查并关闭正在运行的模拟（用户从 Step 3 返回时）
+  // 检查并Close正在运行的模拟（用户从 Step 3 返回时）
   await checkAndStopRunningSimulation()
   
   // 加载模拟数据

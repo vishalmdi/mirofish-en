@@ -23,7 +23,7 @@
       <div class="header-right">
         <div class="workflow-step">
           <span class="step-num">Step 3/5</span>
-          <span class="step-name">开始模拟</span>
+          <span class="step-name">Start Simulation</span>
         </div>
         <div class="step-divider"></div>
         <span class="status-indicator" :class="statusClass">
@@ -47,7 +47,7 @@
         />
       </div>
 
-      <!-- Right Panel: Step3 开始模拟 -->
+      <!-- Right Panel: Step3 Start Simulation -->
       <div class="panel-wrapper right" :style="rightPanelStyle">
         <Step3Simulation
           :simulationId="currentSimulationId"
@@ -87,7 +87,7 @@ const viewMode = ref('split')
 
 // Data State
 const currentSimulationId = ref(route.params.simulationId)
-// 直接在初始化时从 query 参数获取 maxRounds，确保子组件能立即获取到值
+// 直接在Initialization时从 query 参数获取 maxRounds，确保子组件能立即获取到值
 const maxRounds = ref(route.query.maxRounds ? parseInt(route.query.maxRounds) : null)
 const minutesPerRound = ref(30) // 默认每轮30分钟
 const projectData = ref(null)
@@ -145,26 +145,26 @@ const toggleMaximize = (target) => {
 }
 
 const handleGoBack = async () => {
-  // 在返回 Step 2 之前，先关闭正在运行的模拟
-  addLog('准备返回 Step 2，正在关闭模拟...')
+  // 在返回 Step 2 之前，先Close正在运行的模拟
+  addLog('准备返回 Step 2，正在Close模拟...')
   
   // 停止轮询
   stopGraphRefresh()
   
   try {
-    // 先尝试优雅关闭模拟环境
+    // 先尝试优雅Close模拟环境
     const envStatusRes = await getEnvStatus({ simulation_id: currentSimulationId.value })
     
     if (envStatusRes.success && envStatusRes.data?.env_alive) {
-      addLog('正在关闭模拟环境...')
+      addLog('正在Close模拟环境...')
       try {
         await closeSimulationEnv({ 
           simulation_id: currentSimulationId.value,
           timeout: 10
         })
-        addLog('✓ 模拟环境已关闭')
+        addLog('✓ 模拟环境已Close')
       } catch (closeErr) {
-        addLog(`关闭模拟环境失败，尝试强制停止...`)
+        addLog(`Close模拟环境失败，尝试强制停止...`)
         try {
           await stopSimulation({ simulation_id: currentSimulationId.value })
           addLog('✓ 模拟已强制停止')
@@ -188,7 +188,7 @@ const handleGoBack = async () => {
     addLog(`检查模拟状态失败: ${err.message}`)
   }
   
-  // 返回到 Step 2 (环境搭建)
+  // 返回到 Step 2 (Environment Setup)
   router.push({ name: 'Simulation', params: { simulationId: currentSimulationId.value } })
 }
 
@@ -233,10 +233,10 @@ const loadSimulationData = async () => {
         }
       }
     } else {
-      addLog(`加载模拟数据失败: ${simRes.error || '未知错误'}`)
+      addLog(`加载模拟数据失败: ${simRes.error || 'Unknown error'}`)
     }
   } catch (err) {
-    addLog(`加载异常: ${err.message}`)
+    addLog(`Load exception: ${err.message}`)
   }
 }
 
@@ -256,7 +256,7 @@ const loadGraph = async (graphId) => {
       }
     }
   } catch (err) {
-    addLog(`图谱加载失败: ${err.message}`)
+    addLog(`图谱Load failed: ${err.message}`)
   } finally {
     graphLoading.value = false
   }
@@ -295,9 +295,9 @@ watch(isSimulating, (newValue) => {
 }, { immediate: true })
 
 onMounted(() => {
-  addLog('SimulationRunView 初始化')
+  addLog('SimulationRunView Initialization')
   
-  // 记录 maxRounds 配置（值已在初始化时从 query 参数获取）
+  // 记录 maxRounds 配置（值已在Initialization时从 query 参数获取）
   if (maxRounds.value) {
     addLog(`自定义模拟轮数: ${maxRounds.value}`)
   }
